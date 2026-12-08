@@ -1,11 +1,25 @@
-# Forja del Invocador
+<p align="center"><img src="public/favicon.svg" alt="Forja del Invocador" width="104" /></p>
 
-**Aprendé los objetos de League of Legends, sus recetas y sus nombres oficiales en cuatro regiones.**
+<h1 align="center">Forja del Invocador</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/forja-del-invocador)
-[![Verificaciones](https://github.com/GermanBartoli/forja-del-invocador/actions/workflows/publicar.yml/badge.svg)](https://github.com/GermanBartoli/forja-del-invocador/actions/workflows/publicar.yml)
+<p align="center"><strong>Aprendé los objetos de League of Legends, sus recetas y sus nombres oficiales en cuatro regiones.</strong></p>
 
-[Abrir en Cloudflare](https://forja-del-invocador.pages.dev/) · [Abrir en GitHub Pages](https://germanbartoli.github.io/forja-del-invocador/) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/forja-del-invocador/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/forja-del-invocador?label=versión&amp;style=flat-square&amp;color=8c512f" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-League%20of%20Legends-8c512f?style=flat-square" alt="Proyecto · League of Legends" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Recetas%20de%20objetos-8c512f?style=flat-square" alt="Función · Recetas de objetos" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Minijuegos-8c512f?style=flat-square" alt="Función · Minijuegos" />
+  <a href="https://github.com/GermanBartoli/forja-del-invocador"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/forja-del-invocador/actions/workflows/publicar.yml"><img src="https://github.com/GermanBartoli/forja-del-invocador/actions/workflows/publicar.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://forja-del-invocador.pages.dev/">Abrir en Cloudflare</a> ·
+  <a href="https://germanbartoli.github.io/forja-del-invocador/">Abrir en GitHub Pages</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Vista del proyecto: Forja del Invocador](docs/images/vista-actual.jpg)
 
