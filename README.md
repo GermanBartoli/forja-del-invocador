@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/GermanBartoli/forja-del-invocador/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/forja-del-invocador?label=versi%C3%B3n&amp;style=flat-square&amp;color=8c512f" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Tecnolog%C3%ADa-HTML%20%2B%20JavaScript-8c512f?style=flat-square" alt="Tecnología · HTML + JavaScript" />
   <img src="https://img.shields.io/badge/Proyecto-League%20of%20Legends-8c512f?style=flat-square" alt="Proyecto · League of Legends" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Recetas%20de%20objetos-8c512f?style=flat-square" alt="Función · Recetas de objetos" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Minijuegos-8c512f?style=flat-square" alt="Función · Minijuegos" />
