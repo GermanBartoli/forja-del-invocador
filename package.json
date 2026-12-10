@@ -9,5 +9,5 @@
     "sync": "node scripts/sync.mjs",
     "test": "node --test"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.28.0"
 }
