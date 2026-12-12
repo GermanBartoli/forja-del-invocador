@@ -43,6 +43,19 @@ if (!Number.isFinite(progress.played) || !Number.isFinite(progress.correct))
   progress = { played: 0, correct: 0 };
 const workspace = $('#workspace');
 const dialog = $('#detail');
+let origenDetalle;
+function enfocarTarjeta(atributo, id) {
+  const tarjeta = $('#grid [data-' + atributo + '="' + CSS.escape(id) + '"]');
+  (tarjeta || $('#search'))?.focus();
+}
+dialog.addEventListener('close', () => {
+  // Al guardar un favorito se vuelve a crear la grilla, incluido el botón que abrió la ficha.
+  if (dialog.open) return;
+  if (origenDetalle && (document.activeElement === document.body || dialog.contains(document.activeElement))) {
+    enfocarTarjeta('item', origenDetalle);
+  }
+  origenDetalle = undefined;
+});
 function page() {
   if (/^#campeones(?:\/|$)/.test(location.hash)) return 'campeones';
   if (/^#grieta(?:[/?]|$)/.test(location.hash)) return 'grieta';
@@ -92,7 +105,7 @@ function render() {
     return;
   }
   const isFavorites = page() === 'favorites';
-  workspace.innerHTML = `<section class="library" id="library"><div class="section-heading"><div><p class="eyebrow">${t.collection}</p><h2>${isFavorites ? t.favoriteTitle : t.arsenal}</h2><p>${isFavorites ? t.favoriteSub : t.sub}</p></div><span class="section-index">01 / ${t.guide.toUpperCase()}</span></div><div class="library-layout"><aside class="filters"><h3>${t.categories}</h3><div class="category-list">${Object.keys(
+  workspace.innerHTML = `<section class="library" id="library" tabindex="-1"><div class="section-heading"><div><p class="eyebrow">${t.collection}</p><h2>${isFavorites ? t.favoriteTitle : t.arsenal}</h2><p>${isFavorites ? t.favoriteSub : t.sub}</p></div><span class="section-index">01 / ${t.guide.toUpperCase()}</span></div><div class="library-layout"><aside class="filters"><h3>${t.categories}</h3><div class="category-list">${Object.keys(
     categories,
   )
     .map(
@@ -168,7 +181,12 @@ function detail(id) {
       )
       .join('');
   dialog.innerHTML = `<div class="detail-top"><span class="eyebrow">${t.guide} / #${id}</span><button class="icon-button" data-close aria-label="${t.close}">×</button></div><div class="detail-heading">${img(id)}<div><h2 id="detail-title">${escape(item.name)}</h2><p class="gold">◈ ${item.gold.total} ${t.gold} <span class="muted">· ${t.sell}: ${item.gold.sell}</span></p></div></div><button class="button save-button" data-favorite="${id}" aria-pressed="${favorites.has(id)}">${favorites.has(id) ? '★ ' + t.saved : '☆ ' + t.save}</button><h3>${t.effect}</h3><div class="description">${descriptionHtml(item.description)}</div><h3 class="eyebrow names-title">${t.names}</h3><div class="name-list">${locales.map((key) => `<div><span>${regionNames[key]}</span><strong lang="${key.replace('_', '-')}">${escape(payload.data[key].data[id]?.name || '—')}</strong></div>`).join('')}</div><h3>${t.recipe}</h3><div class="recipe-list">${item.from?.length ? related(item.from) : `<p class="muted">${t.base}</p>`}</div>${item.from?.length ? `<p class="combine">+ ${item.gold.base} ${t.gold} · ${t.combine}</p>` : ''}<h3>${t.into}</h3><div class="recipe-list">${related((item.into || []).filter((key) => items.some((other) => other.id === key))) || `<p class="muted">${t.noInto}</p>`}</div>`;
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    origenDetalle = id;
+    dialog.showModal();
+  } else {
+    dialog.querySelector('[data-close]')?.focus({ preventScroll: true });
+  }
   dialog.scrollTop = 0;
 }
 function renderGames() {
@@ -247,17 +265,24 @@ document.addEventListener('click', (event) => {
     write('forja.favorites', [...favorites]);
     shell();
     if ($('#grid')) renderGrid();
-    if (dialog.open) detail(dialog.dataset.item);
+    if (dialog.open) {
+      button.setAttribute('aria-pressed', String(favorites.has(id)));
+      button.textContent = favorites.has(id) ? '★ ' + t.saved : '☆ ' + t.save;
+    } else {
+      enfocarTarjeta('favorite', id);
+    }
   }
   if (button.dataset.category) {
     category = button.dataset.category;
     saveFilters();
     render();
+    $('[data-category].active')?.focus({ preventScroll: true });
   }
   if (button.hasAttribute('data-tier')) {
     tier = button.dataset.tier;
     saveFilters();
     render();
+    $('[data-tier].active')?.focus({ preventScroll: true });
   }
   if (button.hasAttribute('data-reset')) {
     query = '';
@@ -266,12 +291,15 @@ document.addEventListener('click', (event) => {
     sort = 'name';
     saveFilters();
     render();
+    $('#search')?.focus();
   }
   if (button.dataset.start) {
     const mode = button.dataset.start;
     game = null;
-    if (gameMode() === mode) renderGames();
-    else location.hash = `games/${mode}`;
+    if (gameMode() === mode) {
+      renderGames();
+      $('#main').focus();
+    } else location.hash = `games/${mode}`;
   }
   if (button.dataset.answer)
     submitAnswer(button.dataset.answer === game.round.target.id, button.dataset.answer);
@@ -284,6 +312,7 @@ document.addEventListener('click', (event) => {
       game.index++;
       nextRound();
     }
+    $('#main').focus();
   }
   if (button.hasAttribute('data-back')) {
     game = null;
@@ -311,11 +340,13 @@ window.addEventListener('hashchange', () => {
   if (location.hash === '#library') {
     game = null;
     render();
-    document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' });
+    $('#library')?.focus({ preventScroll: true });
+    $('#library')?.scrollIntoView({ behavior: 'smooth' });
     return;
   }
   game = null;
   render();
+  if (document.activeElement === document.body) $('#main').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 });
 document.addEventListener('keydown', (event) => {
