@@ -45,7 +45,7 @@ Una armería para aprender los objetos de League of Legends, creada por Germán 
 
 [Explorar La Grieta](https://forja-del-invocador.pages.dev/#grieta). Incluye perfiles por región, maestrías completas, desafíos, partidas con detalle y cronología, comparaciones, rotación gratuita, ligas y divisiones, Clash, partida activa y estado regional. El Atlas de runas, hechizos y colas y el perfil ficticio de ejemplo funcionan durante la revisión de Riot.
 
-Las consultas a Riot se realizan desde Pages Functions con el secreto de producción exclusivo de Forja. Para el prototipo privado, `pnpm run build` y `pnpm run dev` sirven el sitio y las funciones en loopback con la variable de proceso `RIOT_API_KEY`. `node scripts/referencias-riot.mjs` actualiza los índices públicos desde las fuentes oficiales.
+Las consultas a Riot se realizan desde el Worker con el secreto de producción exclusivo de Forja. Para el prototipo privado, `pnpm run build` y `pnpm run dev` sirven el sitio y las funciones en loopback con la variable de proceso `RIOT_API_KEY`. `node scripts/referencias-riot.mjs` actualiza los índices públicos desde las fuentes oficiales.
 
 ## Funciones disponibles
 
@@ -87,7 +87,7 @@ El progreso y los favoritos se guardan en el navegador, sin cuentas ni sincroniz
 
 ## Publicación
 
-Sitio estático en Cloudflare Pages. Comando de build: `pnpm run build`. Directorio de salida: `dist`. Rama de producción: `main`.
+Sitio en Workers con Static Assets. Comando de build: `pnpm run build`. Directorio de salida: `dist`. Rama de producción: `main`.
 
 Cada push a `main` ejecuta `.github/workflows/publicar.yml`: pruebas, build y despliegue en el proyecto existente `forja-del-invocador`. Los pull requests y las otras ramas solo validan. El token se guarda en el secreto de GitHub Actions `CLOUDFLARE_API_TOKEN`; nunca en los archivos del proyecto. Wrangler tiene una versión fija en el workflow y no agrega dependencias a la aplicación.
 
@@ -132,3 +132,7 @@ Los commits de esta revisión incluyen `Co-authored-by: Codex <noreply@openai.co
 ## Guías y comunidad
 
 [Guía de uso](GUIA_DE_USO.md) · [Preguntas frecuentes](PREGUNTAS_FRECUENTES.md) · [Cómo colaborar](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md)
+
+## Publicación en Cloudflare
+
+GitHub Actions publica el sitio en Workers con Static Assets. Pages conserva la dirección https://forja-del-invocador.pages.dev/ y reenvía las solicitudes al Worker privado mediante un enlace de servicio. No hay redirección ni un segundo dominio público.

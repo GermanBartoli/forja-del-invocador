@@ -4,7 +4,7 @@
 
 Forja del Invocador es un proyecto independiente y gratuito para la comunidad de League of Legends. Cada sitio registra y verifica su propio dominio y utiliza exclusivamente la clave de producción aprobada para ese producto. La verificación de dominio y la aprobación de producción son pasos distintos.
 
-Las claves de desarrollo e interinas sirven únicamente para prototipos privados. El servidor local escucha en loopback y recibe `RIOT_API_KEY` desde el entorno. En Cloudflare Pages se configura `RIOT_PRODUCTION_API_KEY` como secreto exclusivo de este proyecto una vez aprobado. Ninguna clave se incorpora al navegador, las URLs, Git o los registros. El archivo público `riot.txt` verifica el dominio.
+Las claves de desarrollo e interinas sirven únicamente para prototipos privados. El servidor local escucha en loopback y recibe `RIOT_API_KEY` desde el entorno. En el Worker de producción se configura `RIOT_PRODUCTION_API_KEY` como secreto exclusivo de este proyecto una vez aprobado. Ninguna clave se incorpora al navegador, las URLs, Git o los registros. El archivo público `riot.txt` verifica el dominio.
 
 ## Uso de datos, identidad y juego limpio
 
