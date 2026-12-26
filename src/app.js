@@ -1,6 +1,7 @@
 import { locales, catalog, categories, matches, accepts, makeRound } from './core.js';
 import { loadCatalog, iconUrl } from './data.js';
 import { dictionary, regionNames } from './i18n.js';
+import { abrirDuelo } from './duelo.js';
 import { mostrarGrieta } from './grieta.js';
 import { mostrarCampeones } from './campeones.js';
 const $ = (selector) => document.querySelector(selector);
@@ -35,6 +36,8 @@ let t = dictionary(locale),
   tier = ['basic', 'component', 'finished'].includes(filters.tier) ? filters.tier : '',
   game = null;
 const saveFilters = () => write('forja.filters', { query, category, sort, tier });
+let duelo;
+const rutaDuelo = () => /^#games\/sala(?:\/([a-zA-Z0-9]{8}))?$/.exec(location.hash);
 const gameMode = () => /^#games\/(icon|recipe|word)$/.exec(location.hash)?.[1];
 const savedIds = read('forja.favorites', []);
 const favorites = new Set(Array.isArray(savedIds) ? savedIds : []);
@@ -59,7 +62,7 @@ dialog.addEventListener('close', () => {
 function page() {
   if (/^#campeones(?:\/|$)/.test(location.hash)) return 'campeones';
   if (/^#grieta(?:[/?]|$)/.test(location.hash)) return 'grieta';
-  if (gameMode()) return 'games';
+  if (gameMode() || rutaDuelo()) return 'games';
   const ruta = location.hash.slice(1);
   return ['games', 'favorites','grieta'].includes(ruta) ? ruta : 'guide';
 }
@@ -85,7 +88,7 @@ function shell() {
     .join('');
   $('#hero').hidden = page() !== 'guide';
   $('#hero').innerHTML =
-    `<div class="hero-copy"><p class="eyebrow"><span class="line"></span>${t.eyebrow}</p><h1>${t.title}<br><em>${t.accent}</em></h1><p class="intro">${t.intro}</p><div class="hero-actions"><a class="button primary" href="#games">${t.practice} <span>↗</span></a><a class="text-link" href="#library">${t.explore} ↓</a><a class="text-link" href="#grieta">${t.grieta} ↗</a></div><div class="hero-meta"><span class="live-dot"></span>${t.official}<span>◇</span>${t.regions}</div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-center">${payload ? heroImg('3031') : ''}</div><div class="art-item art-a">${payload ? heroImg('3089') : ''}</div><div class="art-item art-b">${payload ? heroImg('3083') : ''}</div><div class="art-item art-c">${payload ? heroImg('3157') : ''}</div><div class="art-item art-d">${payload ? heroImg('3078') : ''}</div><span class="art-label">ARSENAL / ${payload?.version || 'LOL'}</span><span class="spark s1">✧</span><span class="spark s2">✧</span></div>`;
+    `<div class="hero-copy"><p class="eyebrow"><span class="line"></span>${t.eyebrow}</p><h1>${t.title}<br><em>${t.accent}</em></h1><p class="intro">${t.intro}</p><div class="hero-actions"><a class="button primary" href="#games">${t.practice} <span>↗</span></a><a class="button" href="#games/sala">${t.multi}</a><a class="text-link" href="#library">${t.explore} ↓</a><a class="text-link" href="#grieta">${t.grieta} ↗</a></div><div class="hero-meta"><span class="live-dot"></span>${t.official}<span>◇</span>${t.regions}</div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-center">${payload ? heroImg('3031') : ''}</div><div class="art-item art-a">${payload ? heroImg('3089') : ''}</div><div class="art-item art-b">${payload ? heroImg('3083') : ''}</div><div class="art-item art-c">${payload ? heroImg('3157') : ''}</div><div class="art-item art-d">${payload ? heroImg('3078') : ''}</div><span class="art-label">ARSENAL / ${payload?.version || 'LOL'}</span><span class="spark s1">✧</span><span class="spark s2">✧</span></div>`;
   $('#footer').innerHTML =
     `<div class="footer-top"><a class="footer-brand" href="#guide">◇ FORJA DEL INVOCADOR</a><span>${t.footer}</span><a href="https://developer.riotgames.com/docs/lol#data-dragon" target="_blank" rel="noreferrer">${t.source} ↗</a></div><p>${t.disclaimer}</p><p>${t.local}</p><a class="portfolio-link" href="https://germanbartoli.pages.dev/" target="_blank" rel="noreferrer"><img src="/images/german-bartoli.webp" alt="Germán Bartoli — Portfolio" width="100" height="100" loading="lazy"><span>Portfolio ↗</span></a>`;
   if (payload)
@@ -94,6 +97,14 @@ function shell() {
 }
 function render() {
   shell();
+  const ruta = rutaDuelo();
+  if (ruta) {
+    $('#status').hidden = true;
+    if (!duelo) duelo = abrirDuelo(workspace, ruta[1]?.toUpperCase(), locale, t, escape);
+    else duelo.idioma(locale, t);
+    return;
+  }
+  $('#status').hidden = false;
   if (page() === 'grieta') { mostrarGrieta(workspace); return; }
   if (page() === 'campeones') {
     mostrarCampeones(workspace, locale, t, escape);
@@ -203,7 +214,7 @@ function renderGames() {
     renderRound();
     return;
   }
-  workspace.innerHTML = `<section class="training"><p class="eyebrow">${t.training}</p><h1>${t.trainTitle}</h1><p class="intro">${t.trainSub}</p><div class="game-grid">${[
+  workspace.innerHTML = `<section class="training"><p class="eyebrow">${t.training}</p><h1>${t.trainTitle}</h1><div class="invitacion"><div><p class="eyebrow">${t.multi} · 2–8</p><h2>${t.duelo}</h2></div><a class="button primary" href="#games/sala">${t.jugarGrupo} ↗</a></div><p class="intro">${t.trainSub}</p><div class="game-grid">${[
     ['icon', '◈'],
     ['recipe', '⚒'],
     ['word', 'Aa'],
@@ -337,6 +348,8 @@ $('.skip').addEventListener('click', evento => {
   contenido.scrollIntoView({ block: 'start', behavior: 'instant' });
 });
 window.addEventListener('hashchange', () => {
+  duelo?.cerrar();
+  duelo = null;
   if (location.hash === '#library') {
     game = null;
     render();
@@ -392,7 +405,7 @@ async function init(devolverFoco = false) {
   try {
     payload = await loadCatalog();
     items = catalog(payload.data, locale);
-    if (['campeones','grieta'].includes(page())) shell();
+    if (duelo || ['campeones','grieta'].includes(page())) shell();
     else render();
     if (devolverFoco && document.activeElement === document.body) $('#main').focus({ preventScroll: true });
   } catch {

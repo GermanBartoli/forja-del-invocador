@@ -1,6 +1,6 @@
 {
   "name": "forja-del-invocador",
-  "compatibility_date": "2026-10-28",
+  "compatibility_date": "2026-12-17",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
@@ -10,5 +10,9 @@
       "/api/*"
     ]
   },
-  "main": "servidor/worker.js"
+  "main": "servidor/cloudflare.js",
+  "durable_objects": {
+    "bindings": [{ "name": "SALAS", "class_name": "Sala" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }]
 }

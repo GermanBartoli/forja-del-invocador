@@ -34,6 +34,12 @@
 2. Abrí una ficha para recorrer componentes, costos y mejoras; guardá tus favoritos en este navegador.
 3. Entrá en Entrenamiento y elegí ícono, receta o nombre para jugar una partida de diez rondas.
 
+## Multijugador
+
+En [Duelo de recetas](https://forja-del-invocador.pages.dev/#games/sala) elegí un apodo, creá una sala y compartí el enlace o el código de ocho caracteres. Con 2 a 8 jugadores, el anfitrión puede iniciar la partida. Todos reciben los mismos componentes y tienen 20 segundos para elegir una respuesta. Cada acierto suma un punto. Después de diez rondas gana quien sume más puntos. Puede haber empate y revancha.
+
+Usá un apodo sin datos personales. Cualquiera con el enlace puede entrar mientras la sala esté abierta. La misma pestaña permite recuperar la partida al recargar. El servidor descarta la sala después de 15 minutos en espera o en la pantalla final.
+
 ## Enlaces
 
 - [Sitio publicado en Cloudflare Pages](https://forja-del-invocador.pages.dev/)
