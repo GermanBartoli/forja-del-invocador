@@ -63,6 +63,8 @@ Las consultas a Riot se realizan desde el Worker con el secreto de producción e
 
 ## Desarrollo
 
+`pnpm test` usa [Bun 1.5.0](https://bun.com/docs/installation) con aislamiento por archivo. Para ejecutar las mismas pruebas con Node.js, usá `pnpm run test:node`.
+
 Requiere Node.js 22 o superior. No requiere instalar dependencias de aplicación.
 
 1. `pnpm run sync`: descarga una copia coherente de los cuatro catálogos del último parche disponible.
@@ -79,7 +81,7 @@ Requiere Node.js 22 o superior. No requiere instalar dependencias de aplicación
 - `src/styles.css`, `src/theme.css`: diseño adaptable y paleta.
 - `public/data/items.json`: respaldo oficial versionado.
 - `scripts/`: sincronización, build y servidor local.
-- `test/`: pruebas con el ejecutor nativo de Node.js.
+- `test/` y `tests/`: pruebas compatibles con Bun y Node.js.
 
 ## Actualización y alcance
 

@@ -7,7 +7,8 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "sync": "node scripts/sync.mjs",
-    "test": "node --test"
+    "test": "bun test --isolate --no-env-file --no-install ./test/ ./tests/",
+    "test:node": "node --test"
   },
   "packageManager": "pnpm@12.31.0"
 }
