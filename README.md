@@ -65,6 +65,12 @@ Las consultas a Riot se realizan desde el Worker con el secreto de producción e
 
 `pnpm test` usa [Bun 1.5.0](https://bun.com/docs/installation) con aislamiento por archivo. Para ejecutar las mismas pruebas con Node.js, usá `pnpm run test:node`.
 
+- `pnpm run lint` revisa el código. Los errores frenan la publicación y las advertencias quedan visibles.
+- `pnpm run fmt:check` revisa sin escribir los archivos JavaScript y TypeScript nuevos o modificados respecto de `HEAD`.
+- `pnpm run fmt` aplica el formato a esos archivos completos con finales CRLF. Revisá el diff antes de agregarlos al commit.
+
+GitHub Actions comprueba el formato de los archivos del envío o de la solicitud de cambios. En ejecuciones sin una referencia anterior, revisa el último commit.
+
 Requiere Node.js 22 o superior. No requiere instalar dependencias de aplicación.
 
 1. `pnpm run sync`: descarga una copia coherente de los cuatro catálogos del último parche disponible.

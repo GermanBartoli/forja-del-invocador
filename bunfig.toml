@@ -1,0 +1,9 @@
+[fmt]
+endOfLine = "crlf"
+printWidth = 100
+singleQuote = true
+
+[[lint.overrides]]
+files = ["servidor/cloudflare.js"]
+[lint.overrides.globals]
+WebSocketPair = "readonly"

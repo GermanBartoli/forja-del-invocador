@@ -7,6 +7,9 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "sync": "node scripts/sync.mjs",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+    "fmt:check": "bun run fmt --check",
     "test": "bun test --isolate --no-env-file --no-install ./test/ ./tests/",
     "test:node": "node --test"
   },
