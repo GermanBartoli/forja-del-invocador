@@ -12,4 +12,5 @@ files = ["servidor/cloudflare.js"]
 WebSocketPair = "readonly"
 
 [test]
+coverageThreshold = { lines = 1.0, functions = 1.0 }
 coverageReporter = ["text", "lcov"]

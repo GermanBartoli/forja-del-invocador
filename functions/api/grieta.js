@@ -62,13 +62,11 @@ async function consultar(ctx) {
       1800,
     );
     return Promise.all(
-      d
-        .slice(0, 5)
-        .map(async (x) => ({
-          nombre: await identidad(ctx, x),
-          puesto: x.position,
-          valor: x.value,
-        })),
+      d.slice(0, 5).map(async (x) => ({
+        nombre: await identidad(ctx, x),
+        puesto: x.position,
+        valor: x.value,
+      })),
     );
   }
   if (accion === 'percentiles') return ctx.local('/lol/challenges/v1/challenges/percentiles', 3600);
@@ -156,14 +154,12 @@ async function consultar(ctx) {
       600,
     );
     const lista = await Promise.all(
-      grupo
-        .slice(pagina * 5, pagina * 5 + 5)
-        .map(async (x) => ({
-          nombre: await identidad(ctx, x),
-          lp: x.leaguePoints,
-          victorias: x.wins,
-          derrotas: x.losses,
-        })),
+      grupo.slice(pagina * 5, pagina * 5 + 5).map(async (x) => ({
+        nombre: await identidad(ctx, x),
+        lp: x.leaguePoints,
+        victorias: x.wins,
+        derrotas: x.losses,
+      })),
     );
     return { lista, total: grupo.length };
   }
@@ -175,11 +171,11 @@ async function consultar(ctx) {
       !['RANKED_SOLO_5x5', 'RANKED_FLEX_SR'].includes(cola)
     )
       throw fallo(400, 'Liga desconocida.');
-    const liga = await ctx.local('/lol/league/v4/' + nivel + 'leagues/by-queue/' + cola, 600);
-    const mejores = [...liga.entries].sort((a, b) => b.leaguePoints - a.leaguePoints);
     const pagina = Number(ctx.parametros.get('pagina') || 0);
     if (!Number.isInteger(pagina) || pagina < 0 || pagina > 1000)
       throw fallo(400, 'Página inválida.');
+    const liga = await ctx.local('/lol/league/v4/' + nivel + 'leagues/by-queue/' + cola, 600);
+    const mejores = [...liga.entries].sort((a, b) => b.leaguePoints - a.leaguePoints);
     const lista = await Promise.all(
       mejores.slice(pagina * 5, pagina * 5 + 5).map(async (p, i) => {
         const nombre = await identidad(ctx, p);
