@@ -23,11 +23,10 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.5.0"
-      - name: Revisar código y formato
+      - name: Comprobar el formato de los cambios
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
         run: |
-          bun run lint
           if [[ "$BASE" =~ ^0+$ ]]; then
             BASE=HEAD~1
           fi
@@ -36,7 +35,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Verificar y compilar
         run: |
-          pnpm test
+          pnpm run verificar
           pnpm run build
       - name: Preparar GitHub Pages
         run: node scripts/preparar-github-pages.mjs forja-del-invocador https://forja-del-invocador.pages.dev

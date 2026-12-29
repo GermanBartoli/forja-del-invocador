@@ -7,6 +7,8 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "sync": "node scripts/sync.mjs",
+    "cobertura": "bun run test --coverage",
+    "verificar": "bun run --parallel lint cobertura",
     "lint": "bun lint --no-script",
     "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
     "fmt:check": "bun run fmt --check",

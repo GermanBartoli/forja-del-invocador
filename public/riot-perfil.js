@@ -684,7 +684,9 @@ export function verPerfil(destino, datos, region, catalogo, lector) {
       const previas = JSON.parse(localStorage.getItem(clave) || '[]');
       if (Array.isArray(previas))
         capturas = previas.filter((c) => c?.fecha && Array.isArray(c.rangos));
-    } catch {}
+    } catch {
+      capturas = [];
+    }
     const fecha = datos.updatedAt.slice(0, 10);
     const hoy = {
       fecha,

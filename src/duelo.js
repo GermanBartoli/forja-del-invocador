@@ -162,7 +162,9 @@ export function abrirDuelo(panel, codigo, idioma, t, escapar) {
       if (location.href !== enlace()) history.replaceState(null, '', enlace());
       try {
         sessionStorage.setItem('forja.sala', JSON.stringify({ codigo, clave, nombre }));
-      } catch {}
+      } catch {
+        /* La sala sigue activa aunque el navegador impida guardar la sesión. */
+      }
       pintar();
     };
     canal.onclose = () => {
@@ -298,7 +300,9 @@ export function abrirDuelo(panel, codigo, idioma, t, escapar) {
       clave = anterior.clave;
       nombre = anterior.nombre;
     }
-  } catch {}
+  } catch {
+    /* Si la sesión no se puede recuperar, se muestra la portada. */
+  }
   if (nombre) conectar();
   else portada();
   return {
